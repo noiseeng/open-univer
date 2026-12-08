@@ -1,0 +1,113 @@
+{
+  "jlinkDevice": "STM32F072C8",
+  "openocdTarget": "target/stm32f0x.cfg",
+  "includeDirs": [
+    "src/lacerti/prd/ui",
+    "src/lacerti",
+    "src"
+  ],
+  "defines": [
+    "LAC_MCU=1",
+    "BUG_ASSERT_SLIM=1"
+  ],
+  "std": "c++2b",
+  "cpuFlags": [
+    "-mthumb",
+    "-mcpu=cortex-m0",
+    "-mtune=cortex-m0",
+    "-mfloat-abi=soft"
+  ],
+  "compileFlags": [
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-Wno-class-memaccess",
+    "-Wno-multichar",
+    "-Wno-psabi",
+    "-Wbool-compare",
+    "-Woverflow",
+    "-Wreturn-type",
+    "-Wdouble-promotion",
+    "-Wframe-larger-than=4096",
+    "-ffast-math",
+    "-fno-math-errno",
+    "-fsingle-precision-constant",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-fno-threadsafe-statics",
+    "-fno-unwind-tables",
+    "-fno-use-cxa-atexit",
+    "-fvisibility=hidden"
+  ],
+  "linkerScript": "src/lacerti/mcu/stm/f072/STM32F072C8.lds",
+  "linkFlags": [
+    "-nostdlib",
+    "-nodefaultlibs",
+    "-Wl,--gc-sections",
+    "-Wl,--no-warn-rwx-segments"
+  ],
+  "linkLibs": [
+    "-lm",
+    "-lc",
+    "-lgcc"
+  ],
+  "configs": {
+    "ship": {
+      "defines": [
+        "NDEBUG=1",
+        "RELEASE=1",
+        "LAC_SHIP=1",
+        "LAC_USE_LOG=0"
+      ],
+      "compileFlags": [
+        "-O3",
+        "-fomit-frame-pointer",
+        "-g1",
+        "-ggdb1"
+      ],
+      "extraSources": []
+    },
+    "test": {
+      "defines": [
+        "DEVELOPMENT=1",
+        "LAC_TEST=1",
+        "LAC_USE_LOG=1"
+      ],
+      "compileFlags": [
+        "-O3",
+        "-g",
+        "-ggdb"
+      ],
+      "extraSources": [
+        "src/lacerti/utl/log.cpp"
+      ]
+    },
+    "debug": {
+      "defines": [
+        "DEBUG=1",
+        "_DEBUG=1",
+        "LAC_DEBUG=1",
+        "LAC_USE_LOG=1"
+      ],
+      "compileFlags": [
+        "-Os",
+        "-g",
+        "-ggdb"
+      ],
+      "extraSources": [
+        "src/lacerti/utl/log.cpp"
+      ]
+    }
+  },
+  "firmwares": [
+    {
+      "name": "example",
+      "sources": [
+        "src/open_univer_main.cpp"
+      ]
+    }
+  ]
+}
